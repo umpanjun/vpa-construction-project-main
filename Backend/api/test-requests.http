@@ -1,0 +1,277 @@
+### ===== VPA Construction API Test Requests =====
+### ใช้งาน: คลิก "Send Request" เหนือแต่ละ request
+### หรือใช้ Ctrl+Alt+R (VS Code REST Client Extension)
+
+### Health Check - ตรวจสอบสถานะ API
+GET http://localhost:3000/api/health
+
+###
+
+### Root Endpoint - ดู endpoints ที่มี
+GET http://localhost:3000/
+
+###
+
+### ===== AUTHENTICATION =====
+
+### Login - เข้าสู่ระบบ
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+###
+
+### Login - Secretary
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "secretary",
+  "password": "secretary123"
+}
+
+###
+
+### Login - Foreman 1
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "foreman1",
+  "password": "foreman123"
+}
+
+###
+
+### ===== USERS MANAGEMENT =====
+
+### Get All Users
+GET http://localhost:3000/api/users
+
+###
+
+### Get Users with Pagination
+GET http://localhost:3000/api/users?page=1&limit=5
+
+###
+
+### Get Users by Role
+GET http://localhost:3000/api/users?role=Foreman
+
+###
+
+### Get User by ID
+GET http://localhost:3000/api/users/1
+
+###
+
+### Create New User
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "password123",
+  "email": "test@vpa.com",
+  "phone": "081-234-5678",
+  "role": "Foreman",
+  "display_name": "Test User"
+}
+
+###
+
+### Update User
+PUT http://localhost:3000/api/users/1
+Content-Type: application/json
+
+{
+  "email": "updated@vpa.com",
+  "phone": "081-999-9999",
+  "display_name": "Updated User",
+  "is_active": true
+}
+
+###
+
+### Delete User (Soft Delete)
+DELETE http://localhost:3000/api/users/5
+
+###
+
+### ===== SITES MANAGEMENT =====
+
+### Get All Sites
+GET http://localhost:3000/api/sites
+
+###
+
+### Get Site by ID
+GET http://localhost:3000/api/sites/1
+
+###
+
+### Create New Site
+POST http://localhost:3000/api/sites
+Content-Type: application/json
+
+{
+  "site_name": "Test Construction Site",
+  "site_address": "123 Test Road, Bangkok 10110",
+  "start_date": "2024-02-01",
+  "end_date": "2024-08-31",
+  "description": "Test project for API",
+  "budget": 1000000.00,
+  "created_by": 1
+}
+
+###
+
+### Update Site
+PUT http://localhost:3000/api/sites/1
+Content-Type: application/json
+
+{
+  "site_name": "Updated Site Name",
+  "site_address": "Updated Address",
+  "start_date": "2024-02-01",
+  "end_date": "2024-09-30",
+  "description": "Updated description",
+  "budget": 1500000.00,
+  "status": "In Progress"
+}
+
+###
+
+### ===== WORKERS MANAGEMENT =====
+
+### Get All Workers
+GET http://localhost:3000/api/workers
+
+###
+
+### Get Workers by Status
+GET http://localhost:3000/api/workers?status=Active
+
+###
+
+### Get Worker by ID
+GET http://localhost:3000/api/workers/1
+
+###
+
+### Create New Worker
+POST http://localhost:3000/api/workers
+Content-Type: application/json
+
+{
+  "employee_code": "EMP009",
+  "first_name": "สมชาติ",
+  "last_name": "รักงาน",
+  "nickname": "ชาติ",
+  "phone": "081-111-1111",
+  "position": "Construction Worker",
+  "daily_wage": 500.00
+}
+
+###
+
+### Update Worker
+PUT http://localhost:3000/api/workers/1
+Content-Type: application/json
+
+{
+  "phone": "081-999-8888",
+  "position": "Senior Construction Worker",
+  "daily_wage": 600.00,
+  "status": "Active"
+}
+
+###
+
+### ===== EXPENSES MANAGEMENT =====
+
+### Get All Expenses
+GET http://localhost:3000/api/expenses
+
+###
+
+### Get Expenses by Site
+GET http://localhost:3000/api/expenses?site_id=1
+
+###
+
+### Get Expenses by Status
+GET http://localhost:3000/api/expenses?status=Pending
+
+###
+
+### Get Expense by ID
+GET http://localhost:3000/api/expenses/1
+
+###
+
+### Create New Expense
+POST http://localhost:3000/api/expenses
+Content-Type: application/json
+
+{
+  "site_id": 1,
+  "expense_type": "Materials",
+  "description": "Cement and steel bars",
+  "amount": 25000.00,
+  "expense_date": "2024-01-25",
+  "receipt_number": "RCP008",
+  "vendor_name": "ABC Materials Co.",
+  "requested_by": 3,
+  "notes": "Urgent materials for foundation"
+}
+
+###
+
+### Approve Expense
+PUT http://localhost:3000/api/expenses/3/approve
+Content-Type: application/json
+
+{
+  "approved_by": 1
+}
+
+###
+
+### ===== PAGINATION TESTS =====
+
+### Users with Pagination
+GET http://localhost:3000/api/users?page=1&limit=2
+
+###
+
+### Workers with Pagination
+GET http://localhost:3000/api/workers?page=1&limit=3
+
+###
+
+### Expenses with Pagination
+GET http://localhost:3000/api/expenses?page=1&limit=3
+
+###
+
+### ===== FILTER TESTS =====
+
+### Filter Users by Role
+GET http://localhost:3000/api/users?role=CEO
+
+###
+
+### Filter Workers by Status
+GET http://localhost:3000/api/workers?status=Active
+
+###
+
+### Filter Expenses by Type and Status
+GET http://localhost:3000/api/expenses?status=Approved&site_id=1
+
+###

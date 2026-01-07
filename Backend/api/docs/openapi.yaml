@@ -1,0 +1,406 @@
+openapi: 3.1.0
+info:
+  title: VPA Construction Management API
+  version: 1.0.0
+  description: API สำหรับระบบบริหารจัดการไซต์งานก่อสร้าง
+
+servers:
+  - url: http://localhost:3000/api
+    description: Local development server
+
+paths:
+  /auth/register:
+    post:
+      summary: Register new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, email, password, role]
+              properties:
+                username:
+                  type: string
+                email:
+                  type: string
+                password:
+                  type: string
+                role:
+                  type: string
+                first_name:
+                  type: string
+                last_name:
+                  type: string
+                phone:
+                  type: string
+      responses:
+        '201':
+          description: User registered
+
+  /auth/login:
+    post:
+      summary: User login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Login success with JWT
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  token:
+                    type: string
+
+  /users:
+    get:
+      summary: Get all users
+      responses:
+        '200':
+          description: List of users
+    
+  /users/{id}:
+    get:
+      summary: Get user by ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: User detail
+    put:
+      summary: Update user
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
+      responses:
+        '200':
+          description: User updated
+    delete:
+      summary: Delete user
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: User deleted
+
+  /sites:
+    get:
+      summary: Get all sites
+      responses:
+        '200':
+          description: List of sites
+    post:
+      summary: Create new site
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Site'
+      responses:
+        '201':
+          description: Site created
+
+  /sites/{id}:
+    get:
+      summary: Get site detail
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Site detail
+    put:
+      summary: Update site
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Site'
+      responses:
+        '200':
+          description: Site updated
+    delete:
+      summary: Delete site
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Site deleted
+
+  /workers:
+    get:
+      summary: Get all workers
+      responses:
+        '200':
+          description: List of workers
+    post:
+      summary: Create new worker
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Worker'
+      responses:
+        '201':
+          description: Worker created
+
+  /workers/{id}:
+    delete:
+      summary: Delete worker
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Worker deleted
+
+  /site-workers:
+    post:
+      summary: Assign worker to site
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SiteWorker'
+      responses:
+        '201':
+          description: Worker assigned
+
+  /site-workers/{id}:
+    delete:
+      summary: Unassign worker from site
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Site-worker assignment deleted
+
+  /expenses:
+    get:
+      summary: Get all expenses
+      responses:
+        '200':
+          description: List of expenses
+    post:
+      summary: Add expense
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Expense'
+      responses:
+        '201':
+          description: Expense created
+
+  /expenses/{id}:
+    delete:
+      summary: Delete expense
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Expense deleted
+
+  /progress:
+    get:
+      summary: Get all site progress records
+      responses:
+        '200':
+          description: List of progress updates
+    post:
+      summary: Add progress update
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Progress'
+      responses:
+        '201':
+          description: Progress update created
+
+  /progress/{id}:
+    put:
+      summary: Update progress record
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Progress'
+      responses:
+        '200':
+          description: Progress updated
+
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        username:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+        first_name:
+          type: string
+        last_name:
+          type: string
+        phone:
+          type: string
+        is_active:
+          type: boolean
+    Site:
+      type: object
+      properties:
+        site_name:
+          type: string
+        site_address:
+          type: string
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        description:
+          type: string
+        status:
+          type: string
+        budget:
+          type: number
+        latitude:
+          type: number
+        longitude:
+          type: number
+        created_by:
+          type: integer
+        image_url:
+          type: string
+        map_link:
+          type: string
+    Worker:
+      type: object
+      properties:
+        employee_code:
+          type: string
+        first_name:
+          type: string
+        last_name:
+          type: string
+        phone:
+          type: string
+        national_id:
+          type: string
+        position:
+          type: string
+        skill_level:
+          type: integer
+        daily_wage:
+          type: number
+        status:
+          type: string
+        hire_date:
+          type: string
+          format: date
+    SiteWorker:
+      type: object
+      properties:
+        site_id:
+          type: integer
+        worker_id:
+          type: integer
+        role_on_site:
+          type: string
+        daily_wage_override:
+          type: number
+        notes:
+          type: string
+        assigned_at:
+          type: string
+          format: date
+    Expense:
+      type: object
+      properties:
+        site_id:
+          type: integer
+        expense_type:
+          type: string
+        description:
+          type: string
+        amount:
+          type: number
+        expense_date:
+          type: string
+          format: date
+        vendor_name:
+          type: string
+        requested_by:
+          type: i
